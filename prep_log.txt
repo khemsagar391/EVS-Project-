@@ -1,2 +1,0 @@
-usage: prepare_data.py [-h] [--raw RAW] [--out OUT] [--seed SEED]
-prepare_data.py: error: unrecognized arguments: findstr /v TIFF_Warning prep_log.txt

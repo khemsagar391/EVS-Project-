@@ -9,3 +9,4 @@ results/
 configs/thresholds*.json
 *.pt
 *.tif
+*.log
