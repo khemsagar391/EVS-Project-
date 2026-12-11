@@ -55,135 +55,321 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Light, calming botanical & sky theme CSS
+# Ascend Deep-Space Glassmorphism Theme CSS (preserving all GreenCover AI content & functionality)
 st.markdown(
     """
     <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
     :root {
-        --bg-page: #f5f8f6;
-        --bg-card: #ffffff;
-        --text-main: #1e293b;
-        --text-muted: #64748b;
-        --accent-green: #15803d;
-        --accent-sky: #0284c7;
-        --border-soft: #e2e8f0;
+        --bg: #04060f;
+        --bg-2: #060a18;
+        --ink: #f3f6ff;
+        --muted: #9aa6c4;
+        --muted-2: #6b7796;
+        --line: rgba(150, 175, 230, 0.12);
+        --line-strong: rgba(150, 175, 230, 0.22);
+        --accent: #5df0a8;
+        --accent-2: #2fd38a;
+        --accent-ink: #032018;
+        --glass: rgba(12, 18, 38, 0.55);
+        --glass-2: rgba(16, 24, 48, 0.65);
+        --radius: 18px;
+        --radius-lg: 26px;
+        --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.75);
+        --font: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     }
+
+    html, body, .stApp {
+        font-family: var(--font) !important;
+        color: var(--ink);
+        background-color: var(--bg);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
     .stApp {
-        background-color: var(--bg-page);
-        color: var(--text-main);
+        background:
+            radial-gradient(90% 55% at 50% -10%, rgba(58, 108, 255, 0.16) 0%, transparent 60%),
+            radial-gradient(60% 45% at 88% 12%, rgba(93, 240, 168, 0.08) 0%, transparent 55%),
+            radial-gradient(70% 50% at 10% 85%, rgba(58, 108, 255, 0.10) 0%, transparent 60%),
+            var(--bg);
     }
+
     .block-container {
         padding-top: 1.5rem;
-        padding-bottom: 3rem;
-        max-width: 1240px;
+        padding-bottom: 3.5rem;
+        max-width: 1180px;
     }
+
     /* Hide default Streamlit footer & deploy clutter, keep sidebar toggle visible */
     footer { visibility: hidden; }
     #MainMenu { visibility: hidden; }
     header[data-testid="stHeader"] {
-        background: rgba(245, 248, 246, 0.85);
-        backdrop-filter: blur(8px);
+        background: rgba(4, 6, 15, 0.72);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
     }
+
+    /* Sidebar glass styling */
+    section[data-testid="stSidebar"] {
+        background: rgba(6, 10, 24, 0.92);
+        border-right: 1px solid var(--line);
+        backdrop-filter: blur(18px);
+    }
+
+    /* Staggered fade-up animation */
+    @keyframes gcFadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
     /* Top Navbar */
     .gc-nav {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background: #ffffff;
-        border: 1px solid var(--border-soft);
-        border-radius: 16px;
-        padding: 0.9rem 1.4rem;
-        margin-bottom: 1.25rem;
-        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+        flex-wrap: wrap;
+        gap: 14px;
+        background: var(--glass);
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        padding: 0.75rem 1.4rem;
+        margin-bottom: 1.5rem;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow: var(--shadow);
+        animation: gcFadeUp 0.6s cubic-bezier(.22, .7, .2, 1) both;
     }
     .gc-brand {
-        font-size: 1.2rem;
-        font-weight: 700;
-        color: #14532d;
-        letter-spacing: -0.01em;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: 0.04em;
+    }
+    .gc-brand-mark {
+        color: var(--accent);
+        font-size: 0.9rem;
+        transform: translateY(-1px);
+    }
+    .gc-brand-sub {
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 0.9rem;
+        letter-spacing: 0;
     }
     .gc-pill {
-        background: #ecfdf5;
-        color: #166534;
-        border: 1px solid #bbf7d0;
-        padding: 0.3rem 0.8rem;
+        background: rgba(93, 240, 168, 0.10);
+        color: var(--accent);
+        border: 1px solid rgba(93, 240, 168, 0.25);
+        padding: 0.35rem 0.9rem;
         border-radius: 999px;
-        font-size: 0.82rem;
+        font-size: 0.80rem;
         font-weight: 600;
+        letter-spacing: 0.02em;
     }
+
     /* Hero Section */
     .gc-hero {
-        background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 55%, #f8fafc 100%);
-        border: 1px solid #d1fae5;
-        border-radius: 20px;
-        padding: 2rem 2.2rem;
-        margin-bottom: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        background:
+            radial-gradient(120% 140% at 50% 0%, rgba(93, 240, 168, 0.11), transparent 55%),
+            var(--glass-2);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-lg);
+        padding: 2.3rem 2.4rem;
+        margin-bottom: 1.75rem;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        animation: gcFadeUp 0.7s cubic-bezier(.22, .7, .2, 1) 0.08s both;
+    }
+    .gc-eyebrow {
+        display: inline-block;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 12px;
     }
     .gc-hero h1 {
-        margin: 0 0 0.45rem 0;
-        font-size: 2.05rem;
+        margin: 0 0 0.65rem 0;
+        font-size: clamp(1.75rem, 3.6vw, 2.55rem);
         font-weight: 800;
-        color: #0f172a;
-        letter-spacing: -0.02em;
+        color: var(--ink);
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        text-shadow: 0 2px 40px rgba(0, 0, 0, 0.6);
+    }
+    .gc-hero h1 em {
+        font-style: normal;
+        background: linear-gradient(180deg, var(--accent), var(--accent-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
     }
     .gc-hero p {
         margin: 0;
         font-size: 1.02rem;
-        color: #475569;
+        color: var(--muted);
         max-width: 780px;
-        line-height: 1.55;
+        line-height: 1.6;
     }
-    /* Upload & Selection Card */
+    .gc-hero b {
+        color: var(--ink);
+        font-weight: 600;
+    }
+
+    /* Section Headings */
     .gc-section-title {
-        font-size: 1.15rem;
+        font-size: 1.18rem;
         font-weight: 700;
-        color: #0f172a;
-        margin: 1.4rem 0 0.6rem 0;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+        margin: 1.6rem 0 0.75rem 0;
     }
+
+    /* Empty State Glass Card */
+    .gc-empty-card {
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 2rem;
+        text-align: center;
+        margin-top: 0.9rem;
+        color: var(--muted);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+    }
+
     /* KPI Cards */
     .gc-kpi-grid {
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 0.9rem;
-        margin: 0.75rem 0 1.4rem 0;
+        gap: 0.95rem;
+        margin: 0.85rem 0 1.5rem 0;
     }
     @media (max-width: 900px) {
         .gc-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    @media (max-width: 480px) {
+        .gc-kpi-grid { grid-template-columns: 1fr; }
+    }
     .gc-kpi {
-        background: #ffffff;
-        border: 1px solid var(--border-soft);
-        border-radius: 14px;
-        padding: 1rem 1.1rem;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        position: relative;
+        overflow: hidden;
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.15rem 1.2rem;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+        transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        animation: gcFadeUp 0.65s cubic-bezier(.22, .7, .2, 1) both;
+    }
+    .gc-kpi:hover {
+        transform: translateY(-4px);
+        border-color: var(--line-strong);
+        background: var(--glass-2);
+    }
+    .gc-kpi-accent {
+        background: radial-gradient(120% 120% at 0% 0%, rgba(93, 240, 168, 0.14), transparent 55%), var(--glass-2);
+        border-color: rgba(93, 240, 168, 0.28);
     }
     .gc-kpi-label {
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         font-weight: 600;
-        color: var(--text-muted);
-        margin-bottom: 0.35rem;
+        color: var(--muted);
+        margin-bottom: 0.45rem;
     }
     .gc-kpi-val {
-        font-size: 1.65rem;
+        font-size: 1.7rem;
         font-weight: 800;
-        color: #0f172a;
+        letter-spacing: -0.02em;
+        color: var(--ink);
         line-height: 1.15;
     }
-    /* Styled File Uploader */
+    .gc-kpi-val-mint {
+        background: linear-gradient(180deg, #ffffff, var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* Glassmorphism for Streamlit native containers, expanders & file uploader */
+    [data-testid="stVerticalBlockBorderWrapper"] > div:has(> [data-testid="stVerticalBlock"]) {
+        border-radius: var(--radius) !important;
+        border-color: var(--line) !important;
+        background: var(--glass) !important;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+    }
+    [data-testid="stExpander"] {
+        background: var(--glass) !important;
+        border: 1px solid var(--line) !important;
+        border-radius: var(--radius) !important;
+        backdrop-filter: blur(14px);
+    }
     [data-testid="stFileUploader"] {
-        background: #ffffff;
-        border: 2px dashed #cbd5e1;
-        border-radius: 16px;
+        background: var(--glass) !important;
+        border: 1.5px dashed var(--line-strong) !important;
+        border-radius: var(--radius) !important;
         padding: 1rem 1.2rem;
-        transition: border-color 0.2s ease;
+        backdrop-filter: blur(14px);
+        transition: border-color 0.2s ease, background 0.2s ease;
     }
     [data-testid="stFileUploader"]:hover {
-        border-color: #16a34a;
+        border-color: var(--accent) !important;
+        background: var(--glass-2) !important;
     }
-    /* Buttons */
+    [data-testid="stFileUploaderDropzone"] {
+        background: transparent !important;
+    }
+
+    /* Tabs */
+    [data-baseweb="tab-list"] {
+        gap: 10px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 4px;
+    }
+    [data-baseweb="tab"] {
+        border-radius: 999px !important;
+        padding: 8px 18px !important;
+        color: var(--muted) !important;
+        font-weight: 600 !important;
+        background: transparent !important;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+    [data-baseweb="tab"][aria-selected="true"] {
+        color: var(--accent-ink) !important;
+        background: linear-gradient(180deg, var(--accent), var(--accent-2)) !important;
+    }
+
+    /* Buttons (Ascend rounded pill style) */
     .stDownloadButton button, .stButton button {
-        border-radius: 10px;
-        font-weight: 600;
+        border-radius: 999px !important;
+        font-weight: 600 !important;
+        padding: 0.6rem 1.3rem !important;
+        border: 1px solid rgba(93, 240, 168, 0.35) !important;
+        background: linear-gradient(180deg, var(--accent), var(--accent-2)) !important;
+        color: var(--accent-ink) !important;
+        box-shadow: 0 10px 28px -10px rgba(93, 240, 168, 0.5) !important;
+        transition: transform 0.18s ease, box-shadow 0.22s ease !important;
+    }
+    .stDownloadButton button:hover, .stButton button:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 16px 36px -10px rgba(93, 240, 168, 0.68) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .gc-nav, .gc-hero, .gc-kpi { animation: none !important; }
     }
     </style>
     """,
@@ -396,13 +582,18 @@ with st.sidebar:
 st.markdown(
     f"""
     <div class="gc-nav">
-        <div class="gc-brand">🌿 GreenCover AI <span style="font-weight:400;color:#64748b;font-size:0.95rem;">| Satellite Land Cover Intelligence</span></div>
+        <div class="gc-brand">
+            <span class="gc-brand-mark">▲</span>
+            <span>GREENCOVER AI</span>
+            <span class="gc-brand-sub">| Satellite Land Cover Intelligence</span>
+        </div>
         <div class="gc-pill">ResNet34 U-Net · {str(device).upper()} Ready · 90.0% Pixel Acc</div>
     </div>
     <div class="gc-hero">
-        <h1>Analyze Satellite & Aerial Imagery in Seconds</h1>
+        <span class="gc-eyebrow">Environmental Remote Sensing Platform</span>
+        <h1>Analyze Satellite &amp; Aerial Imagery <em>in Seconds</em></h1>
         <p>
-            Automatically segment and measure <b>Grass & Low Vegetation</b>, <b>Trees & Woodland</b>,
+            Automatically segment and measure <b>Grass &amp; Low Vegetation</b>, <b>Trees &amp; Woodland</b>,
             <b>Water Bodies</b>, <b>Buildings</b>, <b>Roads</b>, and <b>Bare Ground</b> from any real satellite or aerial image.
         </p>
     </div>
@@ -470,7 +661,7 @@ with tab_single:
     if data is None:
         st.markdown(
             """
-            <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:1.8rem;text-align:center;margin-top:0.8rem;color:#64748b;">
+            <div class="gc-empty-card">
                 Upload an image above or select a held-out sample scene to generate the interactive land cover map and report.
             </div>
             """,
@@ -497,24 +688,24 @@ with tab_single:
             st.markdown(
                 f"""
                 <div class="gc-kpi-grid">
-                    <div class="gc-kpi" style="border-top: 4px solid #22c55e;">
+                    <div class="gc-kpi" style="border-top: 3px solid #22c55e; animation-delay: 0ms;">
                         <div class="gc-kpi-label">🌿 Grass / Low Veg</div>
                         <div class="gc-kpi-val">{grass_pct:.2f}%</div>
                     </div>
-                    <div class="gc-kpi" style="border-top: 4px solid #15803d;">
+                    <div class="gc-kpi" style="border-top: 3px solid #15803d; animation-delay: 70ms;">
                         <div class="gc-kpi-label">🌳 Trees / Woodland</div>
                         <div class="gc-kpi-val">{trees_pct:.2f}%</div>
                     </div>
-                    <div class="gc-kpi" style="border-top: 4px solid #0284c7;">
+                    <div class="gc-kpi" style="border-top: 3px solid #0284c7; animation-delay: 140ms;">
                         <div class="gc-kpi-label">💧 Water Bodies</div>
                         <div class="gc-kpi-val">{water_pct:.2f}%</div>
                     </div>
-                    <div class="gc-kpi" style="border-top: 4px solid #16a34a; background:#f0fdf4;">
-                        <div class="gc-kpi-label">✅ Total Green Cover</div>
-                        <div class="gc-kpi-val" style="color:#166534;">{green_pct:.2f}%</div>
+                    <div class="gc-kpi gc-kpi-accent" style="border-top: 3px solid #5df0a8; animation-delay: 210ms;">
+                        <div class="gc-kpi-label" style="color:#5df0a8;">✅ Total Green Cover</div>
+                        <div class="gc-kpi-val gc-kpi-val-mint">{green_pct:.2f}%</div>
                     </div>
-                    <div class="gc-kpi" style="border-top: 4px solid #f59e0b;">
-                        <div class="gc-kpi-label">🏘️ Built-up & Other</div>
+                    <div class="gc-kpi" style="border-top: 3px solid #f59e0b; animation-delay: 280ms;">
+                        <div class="gc-kpi-label">🏘️ Built-up &amp; Other</div>
                         <div class="gc-kpi-val">{other_pct:.2f}%</div>
                     </div>
                 </div>
@@ -546,7 +737,7 @@ with tab_single:
                     col.markdown(
                         f"<div style='display:flex;align-items:center;gap:7px;'>"
                         f"<span style='width:14px;height:14px;background:{hex_col};display:inline-block;border-radius:4px;flex-shrink:0;'></span>"
-                        f"<span style='font-size:0.84rem;color:#334155;'><b>{name}</b><br>{pcts[cid]:.1f}%</span></div>",
+                        f"<span style='font-size:0.84rem;color:#cbd5e1;'><b>{name}</b><br><span style='color:#9aa6c4;'>{pcts[cid]:.1f}%</span></span></div>",
                         unsafe_allow_html=True,
                     )
 
@@ -579,6 +770,15 @@ with tab_single:
                             tooltip=["Class", "Area (%)", "Mean Confidence (%)"],
                         )
                         .properties(height=250)
+                        .configure(background="transparent")
+                        .configure_view(strokeWidth=0)
+                        .configure_axis(
+                            labelColor="#9aa6c4",
+                            titleColor="#f3f6ff",
+                            gridColor="rgba(150, 175, 230, 0.12)",
+                            domainColor="rgba(150, 175, 230, 0.22)",
+                            tickColor="rgba(150, 175, 230, 0.22)",
+                        )
                     )
                     st.altair_chart(chart, use_container_width=True)
 
@@ -632,7 +832,7 @@ with tab_change:
     if before_file is None or after_file is None:
         st.markdown(
             """
-            <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:1.8rem;text-align:center;margin-top:0.8rem;color:#64748b;">
+            <div class="gc-empty-card">
                 Upload both a <b>Before</b> and an <b>After</b> satellite/farmland image above to detect vegetation loss, green gain, and urban expansion.
             </div>
             """,
@@ -672,36 +872,36 @@ with tab_change:
             summary = compute_change_summary(map_before, map_after_aligned, REFINED_CLASS_NAMES)
             delta_green = summary["green_delta_pp"]
             delta_sign = "+" if delta_green >= 0 else ""
-            delta_color = "#166534" if delta_green >= 0 else "#dc2626"
+            delta_color = "#5df0a8" if delta_green >= 0 else "#f87171"
 
             st.markdown('<div class="gc-section-title">2. Environmental Change Summary</div>', unsafe_allow_html=True)
             c1, c2, c3, c4 = st.columns(4)
             with c1:
                 st.markdown(
-                    f'<div class="gc-kpi" style="border-top:4px solid {delta_color};">'
+                    f'<div class="gc-kpi" style="border-top:3px solid {delta_color}; animation-delay:0ms;">'
                     f'<div class="gc-kpi-label">🌿 Net Green Cover Change</div>'
                     f'<div class="gc-kpi-val" style="color:{delta_color};">{delta_sign}{delta_green:.2f} pp</div></div>',
                     unsafe_allow_html=True,
                 )
             with c2:
                 st.markdown(
-                    f'<div class="gc-kpi" style="border-top:4px solid #ef4444;">'
+                    f'<div class="gc-kpi" style="border-top:3px solid #f87171; animation-delay:70ms;">'
                     f'<div class="gc-kpi-label">🔻 Vegetation Loss</div>'
-                    f'<div class="gc-kpi-val" style="color:#dc2626;">{summary["veg_loss_pct"]:.2f}%</div></div>',
+                    f'<div class="gc-kpi-val" style="color:#f87171;">{summary["veg_loss_pct"]:.2f}%</div></div>',
                     unsafe_allow_html=True,
                 )
             with c3:
                 st.markdown(
-                    f'<div class="gc-kpi" style="border-top:4px solid #22c55e;">'
+                    f'<div class="gc-kpi" style="border-top:3px solid #5df0a8; animation-delay:140ms;">'
                     f'<div class="gc-kpi-label">🔺 Vegetation Gain</div>'
-                    f'<div class="gc-kpi-val" style="color:#16a34a;">{summary["veg_gain_pct"]:.2f}%</div></div>',
+                    f'<div class="gc-kpi-val" style="color:#5df0a8;">{summary["veg_gain_pct"]:.2f}%</div></div>',
                     unsafe_allow_html=True,
                 )
             with c4:
                 st.markdown(
-                    f'<div class="gc-kpi" style="border-top:4px solid #f59e0b;">'
+                    f'<div class="gc-kpi" style="border-top:3px solid #fbbf24; animation-delay:210ms;">'
                     f'<div class="gc-kpi-label">🏗️ Built-up Expansion</div>'
-                    f'<div class="gc-kpi-val" style="color:#d97706;">{summary["urban_growth_pct"]:.2f}%</div></div>',
+                    f'<div class="gc-kpi-val" style="color:#fbbf24;">{summary["urban_growth_pct"]:.2f}%</div></div>',
                     unsafe_allow_html=True,
                 )
 
@@ -727,7 +927,7 @@ with tab_change:
                     col.markdown(
                         f"<div style='display:flex;align-items:center;gap:7px;'>"
                         f"<span style='width:14px;height:14px;background:{hex_col};display:inline-block;border-radius:4px;'></span>"
-                        f"<span style='font-size:0.86rem;color:#334155;'><b>{label}</b>: {pct_val:.2f}%</span></div>",
+                        f"<span style='font-size:0.86rem;color:#cbd5e1;'><b>{label}</b>: <span style='color:#9aa6c4;'>{pct_val:.2f}%</span></span></div>",
                         unsafe_allow_html=True,
                     )
 
@@ -752,11 +952,24 @@ with tab_change:
                             y=alt.Y("Coverage (%):Q", title="Coverage (%)"),
                             color=alt.Color(
                                 "Period:N",
-                                scale=alt.Scale(domain=["Before (%)", "After (%)"], range=["#94a3b8", "#16a34a"]),
+                                scale=alt.Scale(domain=["Before (%)", "After (%)"], range=["#6b7796", "#5df0a8"]),
                             ),
                             tooltip=["Class", "Period", "Coverage (%)"],
                         )
                         .properties(height=260)
+                        .configure(background="transparent")
+                        .configure_view(strokeWidth=0)
+                        .configure_axis(
+                            labelColor="#9aa6c4",
+                            titleColor="#f3f6ff",
+                            gridColor="rgba(150, 175, 230, 0.12)",
+                            domainColor="rgba(150, 175, 230, 0.22)",
+                            tickColor="rgba(150, 175, 230, 0.22)",
+                        )
+                        .configure_legend(
+                            labelColor="#9aa6c4",
+                            titleColor="#f3f6ff",
+                        )
                     )
                     st.altair_chart(grouped_chart, use_container_width=True)
             with ch_right:
